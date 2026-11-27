@@ -14,7 +14,7 @@ import { SITE_NAME, SITE_URL, absoluteUrl, pageMetadata, personJsonLd } from "@/
 
 export const metadata: Metadata = pageMetadata({
 	description:
-		"Dohun Kim is a junior at Weston High School in Massachusetts. Two published math papers through MIT PRIMES STEP, co-captain of FTC team #22489, USACO Gold, and a handful of software projects.",
+		"Dohun Kim is a junior at Weston High School in Massachusetts. Two math papers through MIT PRIMES STEP, FTC robotics with Horizon (#36596), USACO Gold, and a handful of software projects.",
 	path: "/",
 });
 

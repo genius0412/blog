@@ -53,7 +53,7 @@ export const profile: Profile = {
 	github: "genius0412",
 	linkedin: "traverse",
 	intro:
-		"I'm a junior at Weston High School. I spent a year doing math research at MIT PRIMES STEP, which produced two papers on arXiv. I co-captain FTC team #22489; we made it to the World Championship. I also compete in math and programming contests, sing with the Town Criers, and play on the school tennis team.",
+		"I'm a junior at Weston High School. I do math research at MIT PRIMES STEP, which has produced two papers so far, one published in Enumerative Combinatorics and Applications. I co-captained FTC team #22489, which made it to the World Championship, and now build robots with Horizon (#36596). I also compete in math and programming contests, sing with the Town Criers, and play on the school tennis team.",
 	skills: [
 		{ group: "Programming", items: ["C/C++", "JavaScript/TypeScript", "Python", "Java"] },
 		{ group: "Languages", items: ["English (Fluent)", "Korean (Fluent)", "Spanish (Intermediate)"] },
@@ -63,7 +63,7 @@ export const profile: Profile = {
 	// so reordering this array reorders the card. Six divides evenly at every
 	// breakpoint of the home StatStrip (2 / 3 / 6).
 	stats: [
-		{ value: "2", label: "Published papers" },
+		{ value: "2", label: "Research papers" },
 		{ value: "2nd", label: "FTC Worlds (Motivate)" },
 		{ value: "Gold", label: "USACO 2026" },
 		{ value: "141/150", label: "AMC 10A 2024" },
@@ -95,11 +95,11 @@ export const items: PortfolioItem[] = [
 		org: "MIT PRIMES",
 		role: "Math researcher",
 		start: "2024",
-		end: "2025",
+		end: "present",
 		category: "research",
 		featured: true,
 		description:
-			"A year of mentored math research in the Senior Group that produced two papers posted to arXiv.",
+			"Mentored math research in the Senior Group. Two papers so far: one published in Enumerative Combinatorics and Applications, one under revision at Mathematics Magazine.",
 	},
 	{
 		id: "gozinta-boxes",
@@ -109,15 +109,15 @@ export const items: PortfolioItem[] = [
 		end: "2025",
 		category: "research",
 		featured: true,
-		description: "Published combinatorics research, posted to arXiv.",
+		description: "Combinatorics research posted to arXiv; under revision at Mathematics Magazine.",
 		links: [{ label: "arXiv", href: "https://arxiv.org/abs/2508.18277" }],
 	},
 	{
 		id: "chip-firing",
-		title: "Chip-Firing in Infinite k-ary Trees",
+		title: "Chip-Firing on Infinite k-ary Trees",
 		role: "Co-author",
 		start: "2025",
-		end: "2025",
+		end: "2026",
 		category: "research",
 		featured: true,
 		description: "Published research on chip-firing dynamics, in Enumerative Combinatorics and Applications (ECA).",
@@ -128,6 +128,23 @@ export const items: PortfolioItem[] = [
 	},
 
 	// ── Robotics ─────────────────────────────────────────────────────────
+	{
+		id: "ftc-horizon",
+		title: "FTC #36596: Horizon (Portland, OR)",
+		role: "Programming, Business & CAD",
+		start: "2026",
+		end: "present",
+		category: "robotics",
+		featured: true,
+		badge: ["Unofficial world record: 401 pts", "1st, League Meet 1"],
+		description:
+			"A community nonprofit FTC team founded in 2026 by leads of three teams. With 12808 ReVamped Robotics we set an unofficial BIOBUZZ world record of 401 points, and at our first league meet we ranked 1st with the world's 2nd-highest non-penalty OPR at the time.",
+		links: [
+			{ label: "horizon36596.org", href: "https://horizon36596.org" },
+			{ label: "World record (YouTube)", href: "https://www.youtube.com/watch?v=R7aMMV7TSXI" },
+			{ label: "FTCScout", href: "https://ftcscout.org/teams/36596" },
+		],
+	},
 	{
 		id: "ftc-leadership",
 		title: "FTC #22489: Galactic Narwhal Chicken Effect (Diamond, Weston)",
@@ -187,14 +204,17 @@ export const items: PortfolioItem[] = [
 		end: "present",
 		category: "robotics",
 		role: "Planning Council & Program-Wide Mentor",
+		description:
+			"I mentor the program's FTC teams on motor control, PID tuning, battery voltage compensation, and path following.",
 	},
 	{
 		id: "fll-mentor",
-		title: "Volunteer FLL Mentor: \"Butterfly Effect\" & \"LegoImpossible\"",
+		title: "Volunteer FLL Mentor: \"Butterfly Effect\" & \"Lego Impossible\"",
 		start: "2024",
 		end: "2026",
 		category: "robotics",
 		role: "Volunteer mentor",
+		description: "Both teams advanced to the state championship (Butterfly Effect 2024, Lego Impossible 2025).",
 	},
 	{
 		id: "into-the-deep",
@@ -337,7 +357,7 @@ export const items: PortfolioItem[] = [
 		// No static `badge`: the player and match counts are fetched live from
 		// DSIM's /api/stats at render time (see src/content/badges.ts).
 		description:
-			"A browser-based 2D driving simulator for the FIRST Tech Challenge games DECODE and Chain Reaction. Teams practice solo or face off online, 1v1 and 2v2, on a ranked ladder. I founded it and write most of the code.",
+			"A browser-based 2D driving simulator for the FIRST Tech Challenge games BIOBUZZ, DECODE and Chain Reaction. Teams practice solo or face off online, 1v1 and 2v2, on a ranked ladder. I founded it and write most of the code.",
 		links: [
 			{ label: "playdsim.com", href: "https://www.playdsim.com" },
 			{ label: "GitHub", href: "https://github.com/genius0412/dsim" },
@@ -366,11 +386,11 @@ export const items: PortfolioItem[] = [
 	},
 	{
 		id: "configlib",
-		title: "Configlib",
+		title: "ConfigLib",
 		role: "Major Contributor",
 		category: "software",
-		description: "Major contributor to Configlib, a configuration library that makes setting up an FTC robot a lot less painful.",
-		links: [{ label: "configlib.framer.website", href: "https://configlib.framer.website" }],
+		// No link: the old site (configlib.framer.website) is gone.
+		description: "Major contributor to ConfigLib, an open-source library of Onshape parts for FTC teams.",
 	},
 	{
 		id: "solverslib",
@@ -415,7 +435,7 @@ export const items: PortfolioItem[] = [
 	},
 	{
 		id: "mmea",
-		title: "MMEA Districts: Junior 7th (tenor) & 8th (bass); Senior 9th & 10th (bass)",
+		title: "MMEA Districts: Junior 7th (tenor) & 8th (bass); Senior 9th, 10th & 11th (bass); All-State recommendation",
 		category: "music",
 	},
 
