@@ -49,6 +49,10 @@ Separate from the portfolio/detail system. Posts are Markdown in `src/posts/*.md
 - `app/blog/page.tsx` (list) and `app/blog/[slug]/page.tsx` (server: loads content + Redis counts) → `Post.tsx` (`"use client"` renderer, `markdown-to-jsx` + `.prose-warm`, like-toggle UI).
 - **Views & likes (Upstash Redis):** keys `views:post:${slug}`, `likes:post:${slug}`, and `deduplicate:${hash}:${slug}:{views|likes}` where `hash` is SHA-256 of the client IP (`getHash` in `src/components/utils.ts`). API routes are edge runtime: `app/api/incrementViews/route.ts` (POST, once per IP+slug; called fire-and-forget by `UpdateViewCount.tsx`) and `app/api/likes/route.ts` (GET state / POST toggle — likes store a true/false dedup state since they're toggleable). `PostPreview.tsx` (server) reads the same keys directly for per-card counts.
 
+### Hands-on projects (`/projects`)
+
+`app/projects/page.tsx` renders `src/content/handsOn.ts`: a narrower, deeper page than `/portfolio`, listing only things Dohun designed, built or programmed (robots, DSIM, tools for other teams). Each card says what he personally did, what it built, the results, and public links to check it. It exists to be linked from applications that ask for a hands-on project portfolio (RSI's optional field rejects a résumé or a generic personal page). Facts there must agree with `data.ts` and the résumé; DSIM's live counts come from `getDsimStats()` like the portfolio card. Note `/projects` is also the route group for detail pages (`/projects/dsim`), which still open as a modal from this page.
+
 ### Résumé (`/resume`)
 
 `app/resume/page.tsx` embeds a **static** `public/Dohun_Kim_Resume.pdf` (built from `resume/resume.tex`; see `resume/README.md`) with a Download button. **The filename is deliberate:** Vercel serves static files with `Content-Disposition: inline; filename="<file name>"`, which overrides the link's `download` attribute and names saves from the embedded viewer, so the file's own name is what visitors get. `/resume.pdf` redirects to it (`next.config.mjs`).

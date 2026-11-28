@@ -411,8 +411,8 @@ export const items: PortfolioItem[] = [
 	{
 		id: "a11y-checker",
 		title: "A11y Checker: Congressional App Challenge, 2nd place",
-		start: "2024",
-		end: "2024",
+		start: "2021",
+		end: "2021",
 		category: "software",
 		description:
 			"An accessibility checker that placed 2nd in the Congressional App Challenge (Office of Rep. Katherine Clark).",

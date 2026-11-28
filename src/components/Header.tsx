@@ -9,6 +9,7 @@ type NavItem = { href: string; name: string };
 
 const navItems: NavItem[] = [
 	{ href: "/portfolio", name: "Portfolio" },
+	{ href: "/projects", name: "Projects" },
 	{ href: "/blog", name: "Blog" },
 	{ href: "/resume", name: "Résumé" },
 ];
@@ -37,10 +38,12 @@ const Header = () => {
 						height={36}
 						className="h-9 w-9 rounded-full border border-border object-cover"
 					/>
-					<span className="font-serif text-lg font-semibold text-ink">Dohun Kim</span>
+					{/* Visually hidden on phones (four nav links leave no room), but kept
+					    for screen readers so the home link still has a name. */}
+					<span className="sr-only font-serif text-lg font-semibold text-ink sm:not-sr-only">Dohun Kim</span>
 				</Link>
 
-				<nav aria-label="Primary" className="flex items-center gap-5 sm:gap-7">
+				<nav aria-label="Primary" className="flex items-center gap-4 sm:gap-7">
 					{navItems.map((item) => {
 						const active = checkActivePath(item.href);
 						return (

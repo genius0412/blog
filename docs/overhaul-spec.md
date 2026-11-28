@@ -62,6 +62,7 @@ Provide dark mode only if trivial; otherwise ship light-only.
 
 - `/` — Home: hero + intro + stat strip + section previews + featured highlights + footer.
 - `/portfolio` — full overview page; all categories, sticky jump-nav, newest-first within each section.
+- `/projects` — hands-on project portfolio: only things Dohun designed, built or programmed, each card saying what he did, what came of it, and where to check it (CAD, code, video, live product). Written to be linked from applications that ask for a well-organized, public portfolio of hands-on work (e.g. RSI's optional Hands-On Project Portfolio field, which says not to link a résumé or a generic personal page). Content lives in `src/content/handsOn.ts`.
 - **Detail routes** — per-item deep dives, e.g. `/research/gozinta-boxes`, `/projects/decode-pto`. Open as a **modal** from within the site and as a **standalone page** on direct visit. See §5.5.
 - `/resume` — displays the uploaded résumé PDF with a download button. See §7.
 - `/blog` and `/blog/[slug]` — existing blog, restyled.
