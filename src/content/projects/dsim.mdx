@@ -1,9 +1,9 @@
 ---
 id: dsim
-title: "DSIM: Online 2D FTC Driving Simulator"
+title: "DSIM: Online FTC Driving Simulator"
 kind: project
 date: "2025–present"
-description: "A browser-based 2D driving simulator for the FIRST Tech Challenge games BIOBUZZ, DECODE and Chain Reaction — founder and main programmer."
+description: "A browser-based driving simulator for the FIRST Tech Challenge games BIOBUZZ, DECODE and Chain Reaction, in 2D and, for BIOBUZZ, 3D — founder and main programmer."
 role: "Founder & Main Programmer — architecture, physics/scoring sim, netcode, ranked backend, and UI."
 links:
   - label: "playdsim.com"
@@ -12,7 +12,7 @@ links:
     href: "https://github.com/genius0412/dsim"
 ---
 
-> DSIM is a browser-based 2D driving simulator for FIRST Tech Challenge, covering BIOBUZZ, DECODE and Chain Reaction. I founded it and write most of the code: the simulation, the networking, the ranked backend, and the interface.
+> DSIM is a browser-based driving simulator for FIRST Tech Challenge, covering BIOBUZZ, DECODE and Chain Reaction. Every game plays in 2D, and BIOBUZZ can also be played in 3D. I founded it and write most of the code: the simulation, the networking, the ranked backend, and the interface.
 
 You can drive a full match solo to practice, run co-op with a partner, or queue for ranked 1v1 and 2v2 against someone matched to your skill. Matches are saved as replays, and results feed per-game leaderboards and a ranked ladder.
 
@@ -48,7 +48,7 @@ Chain Reaction shipped without disturbing DECODE. The `game` parameter is append
 
 ### Determinism pays for the test suite
 
-There are 527 headless tests covering spawn layout, drive kinematics, scoring and penalties, match phases, and the multiplayer room lifecycle. None of them need a browser or a real opponent, which is a direct consequence of the sim being pure.
+The suite runs more than 8,100 headless checks across all three games, covering spawn layout, drive kinematics, scoring and penalties, match phases, and the multiplayer room lifecycle. None of them need a browser or a real opponent, which is a direct consequence of the sim being pure.
 
 ## What it changed
 
@@ -58,4 +58,4 @@ Two conclusions came out of it repeatedly. The first is that Catalysts matter fa
 
 ## Stack
 
-TypeScript, React, and Vite on the front end. Rapier2D for physics. A Node WebSocket server deployed to Fly, with accounts, ranked play, and match history in Postgres on Neon. There's an Electron build alongside the web app.
+TypeScript, React, and Vite on the front end, drawing to Canvas 2D. Rapier 2D for physics; BIOBUZZ's 3D mode adds a deterministic build of Rapier 3D and Three.js, loaded only when a 3D match is played. A Node WebSocket server deployed to Fly, with accounts, ranked play, and match history in Postgres on Neon. There's an Electron build alongside the web app.

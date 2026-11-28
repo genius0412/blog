@@ -49,7 +49,7 @@ export const profile: Profile = {
 	tagline: "Math research, FTC robotics, and competitive programming.",
 	positioning: "Junior at Weston High School, just outside Boston.",
 	location: "Weston, MA",
-	email: "dohunk07@gmail.com",
+	email: "genius0412.tech@gmail.com",
 	github: "genius0412",
 	linkedin: "traverse",
 	intro:
@@ -67,7 +67,7 @@ export const profile: Profile = {
 		{ value: "2nd", label: "FTC Worlds (Motivate)" },
 		{ value: "Gold", label: "USACO 2026" },
 		{ value: "141/150", label: "AMC 10A 2024" },
-		{ value: "1737", label: "Codeforces rating" },
+		{ value: "1737", label: "Codeforces max rating" },
 		{ value: "4.0", label: "GPA (unweighted)" },
 	],
 };
@@ -251,6 +251,13 @@ export const items: PortfolioItem[] = [
 
 	// ── Mathematics ──────────────────────────────────────────────────────
 	{
+		id: "weston-math-team",
+		title: "Weston Math Team: Assistant Captain",
+		start: "2026",
+		end: "present",
+		category: "math",
+	},
+	{
 		id: "fma-2026",
 		title: "F=ma 2026: 15/25",
 		start: "2026",
@@ -305,12 +312,12 @@ export const items: PortfolioItem[] = [
 	},
 	{
 		id: "codeforces",
-		title: "Codeforces: rating 1737",
+		title: "Codeforces: Expert, max rating 1737",
 		role: "genius0412",
 		start: "2024",
 		end: "present",
 		category: "cp",
-		description: "Active competitive programmer; peak rating 1737.",
+		description: "Active competitive programmer; Expert rank, with a max rating of 1737.",
 		links: [{ label: "Profile", href: "https://codeforces.com/profile/genius0412" }],
 	},
 	{
@@ -345,9 +352,10 @@ export const items: PortfolioItem[] = [
 	// ── Software ─────────────────────────────────────────────────────────
 	{
 		id: "dsim",
-		// Matches the product's own name on playdsim.com. The old title said
-		// "Real-Time 2-Player", which undersold it — solo, duo, 1v1 and 2v2 all ship.
-		title: "DSIM: Online 2D FTC Driving Simulator",
+		// Matches the product's own name on playdsim.com. Not "2D": BIOBUZZ also
+		// runs in 3D (physics and view). An older title said "Real-Time 2-Player",
+		// which undersold it — solo, duo, 1v1 and 2v2 all ship.
+		title: "DSIM: Online FTC Driving Simulator",
 		org: "DSIM",
 		role: "Founder & Main Programmer",
 		start: "2025",
@@ -357,7 +365,7 @@ export const items: PortfolioItem[] = [
 		// No static `badge`: the player and match counts are fetched live from
 		// DSIM's /api/stats at render time (see src/content/badges.ts).
 		description:
-			"A browser-based 2D driving simulator for the FIRST Tech Challenge games BIOBUZZ, DECODE and Chain Reaction. Teams practice solo or face off online, 1v1 and 2v2, on a ranked ladder. I founded it and write most of the code.",
+			"A browser-based driving simulator for the FIRST Tech Challenge games BIOBUZZ, DECODE and Chain Reaction, in 2D, and in 3D for BIOBUZZ. Teams practice solo or face off online, 1v1 and 2v2, on a ranked ladder. I founded it and write most of the code.",
 		links: [
 			{ label: "playdsim.com", href: "https://www.playdsim.com" },
 			{ label: "GitHub", href: "https://github.com/genius0412/dsim" },
@@ -366,11 +374,11 @@ export const items: PortfolioItem[] = [
 	{
 		id: "empower",
 		title: "Empower Initiative",
-		role: "Website Coordinator",
+		role: "Officer (Website Coordinator) & Tutor",
 		start: "2024",
 		end: "present",
 		category: "software",
-		description: "I build and maintain the website for Empower Initiative, a student-run tutoring nonprofit.",
+		description: "I'm an officer of Empower Initiative, a student-run tutoring nonprofit: as Website Coordinator I build and maintain its website, and I tutor with the program.",
 		links: [
 			{ label: "empowerinit.org", href: "https://empowerinit.org" },
 			{ label: "GitHub", href: "https://github.com/genius0412/empower" },
@@ -387,10 +395,10 @@ export const items: PortfolioItem[] = [
 	{
 		id: "configlib",
 		title: "ConfigLib",
-		role: "Major Contributor",
+		role: "Admin & Major Contributor",
 		category: "software",
 		// No link: the old site (configlib.framer.website) is gone.
-		description: "Major contributor to ConfigLib, an open-source library of Onshape parts for FTC teams.",
+		description: "Admin of, and a major contributor to, ConfigLib, an open-source library of Onshape parts for FTC teams.",
 	},
 	{
 		id: "solverslib",
