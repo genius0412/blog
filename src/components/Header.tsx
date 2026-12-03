@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import Image from "next/image";
 import ProfilePicture from "../../public/images/profile.jpg";
 import { useActivePath } from "./useActivePath";
@@ -16,8 +17,12 @@ const navItems: NavItem[] = [
 
 const Header = () => {
 	const checkActivePath = useActivePath();
+	const pathname = usePathname();
 
 	const onHome = checkActivePath("/");
+
+	// Draft pages bring their own chrome (see app/draft/).
+	if (pathname?.startsWith("/draft")) return null;
 
 	return (
 		<header className="sticky top-0 z-40 w-full border-b border-border bg-bg/85 backdrop-blur-sm">
