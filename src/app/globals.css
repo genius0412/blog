@@ -42,6 +42,17 @@
 	[tabindex="-1"]:focus {
 		outline: none;
 	}
+
+	/* FadeIn's reduced-motion path: content at rest, no fade or slide. Done in
+	   CSS rather than by rendering a different element (see FadeIn.tsx), so it
+	   applies before hydration and can never leave content stuck at opacity 0.
+	   !important is needed to beat the inline styles Framer Motion writes. */
+	@media (prefers-reduced-motion: reduce) {
+		[data-fade] {
+			opacity: 1 !important;
+			transform: none !important;
+		}
+	}
 }
 
 @layer components {

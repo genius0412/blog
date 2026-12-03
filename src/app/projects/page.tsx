@@ -1,168 +1,104 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { FiArrowRight, FiArrowUpRight, FiAward } from "react-icons/fi";
+import { FiArrowUpRight } from "react-icons/fi";
 import {
 	contributions,
 	contributionsIntro,
 	handsOnIntro,
 	handsOnSections,
-	type HandsOnProject,
-	type ProjectMedia,
+	highlights,
 } from "@/content/handsOn";
-import { dsimStatBadges, getDsimStats } from "@/lib/dsimStats";
+import { getDsimStats } from "@/lib/dsimStats";
 import FadeIn from "@/components/motion/FadeIn";
-import LinkList from "@/components/ui/LinkList";
-import Pill from "@/components/ui/Pill";
+import ProjectCard from "@/components/handsOn/ProjectCard";
 import { categoryStyle } from "@/components/ui/categoryStyle";
 import Footer from "@/components/Footer";
 import { pageMetadata } from "@/lib/seo";
 
 // The hands-on project portfolio (content: src/content/handsOn.ts). Depth on
-// the things I built, for readers who asked for exactly that, as opposed to
+// the things I built, for reviewers who asked for exactly that, as opposed to
 // /portfolio's overview of everything.
 
 export const metadata: Metadata = pageMetadata({
 	title: handsOnIntro.title,
 	description:
-		"Robots Dohun Kim designed and programmed for FIRST Tech Challenge, and software he built: CAD, code, video and live products, with what he did on each.",
+		"Robots, a driving simulator used by thousands of FTC students, and accessibility tools that Dohun Kim designed, built and programmed, with screenshots, CAD, video, and what he did on each.",
 	path: "/projects",
 });
 
-function Media({ media }: { media: ProjectMedia }) {
-	return (
-		<figure className="mt-4">
-			{media.kind === "image" ? (
-				<Image
-					src={media.src}
-					width={media.width}
-					height={media.height}
-					alt={media.alt}
-					sizes="(min-width: 1024px) 896px, 100vw"
-					className="w-full rounded-xl border border-border"
-				/>
-			) : (
-				<div className="aspect-video w-full overflow-hidden rounded-xl border border-border bg-ink/5">
-					<iframe
-						src={`https://www.youtube-nocookie.com/embed/${media.id}`}
-						title={media.title}
-						loading="lazy"
-						allow="encrypted-media; picture-in-picture; fullscreen"
-						allowFullScreen
-						className="h-full w-full"
-					/>
-				</div>
-			)}
-			<figcaption className="mt-2 text-sm text-muted">{media.caption}</figcaption>
-		</figure>
-	);
-}
+export default async function ProjectsPage() {
+	const stats = await getDsimStats();
+	const tiles = highlights.flatMap((h) => {
+		if ("value" in h) return [{ value: h.value, label: h.label, href: h.href }];
+		if (!stats) return []; // no stale numbers: leave live tiles out
+		const n = h.live === "dsimUsers" ? stats.users : stats.games;
+		return [{ value: n.toLocaleString("en-US"), label: h.label, href: h.href }];
+	});
+	const index = handsOnSections.flatMap((s) => s.projects.map((p) => ({ p, cs: categoryStyle[s.style] })));
 
-function Label({ children }: { children: string }) {
-	return <h4 className="mt-5 font-sans text-xs font-semibold uppercase tracking-wider text-muted">{children}</h4>;
-}
-
-async function ProjectCard({ project, barL }: { project: HandsOnProject; barL: string }) {
-	const stats = project.liveStats === "dsim" ? await getDsimStats() : null;
-	return (
-		<article
-			id={project.id}
-			aria-labelledby={`${project.id}-title`}
-			className={`scroll-mt-24 rounded-2xl border border-l-4 border-border ${barL} bg-surface p-5 shadow-soft sm:p-7`}
-		>
-			<div className="flex flex-wrap items-baseline justify-between gap-x-3">
-				<h3 id={`${project.id}-title`} className="font-serif text-xl font-semibold text-ink sm:text-2xl">
-					{project.title}
-				</h3>
-				<span className="text-sm text-muted">{project.dates}</span>
-			</div>
-			<p className="mt-1 text-sm text-muted">{project.context}</p>
-			{stats ? (
-				<div className="mt-3 flex flex-wrap gap-2">
-					{dsimStatBadges(stats).map((b) => (
-						<Pill key={b} accent>
-							{b}
-						</Pill>
-					))}
-				</div>
-			) : null}
-
-			{project.media ? <Media media={project.media} /> : null}
-
-			<p className="mt-4 leading-relaxed text-ink">{project.summary}</p>
-
-			<Label>What I did</Label>
-			<p className="mt-1.5 leading-relaxed text-ink">{project.role}</p>
-
-			{project.built?.length ? (
-				<>
-					<Label>What I built</Label>
-					<ul className="mt-1.5 list-disc space-y-1.5 pl-5 leading-relaxed text-ink marker:text-muted">
-						{project.built.map((b) => (
-							<li key={b}>{b}</li>
-						))}
-					</ul>
-				</>
-			) : null}
-
-			{project.results?.length ? (
-				<>
-					<Label>Results</Label>
-					<ul className="mt-1.5 space-y-1.5">
-						{project.results.map((r) => (
-							<li key={r} className="flex gap-2 leading-relaxed text-ink">
-								<FiAward className="mt-1 h-4 w-4 shrink-0 text-accent" aria-hidden />
-								<span>{r}</span>
-							</li>
-						))}
-					</ul>
-				</>
-			) : null}
-
-			<div className="mt-5 flex flex-wrap gap-2">
-				{project.tools.map((t) => (
-					<Pill key={t}>{t}</Pill>
-				))}
-			</div>
-
-			<div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2">
-				<LinkList links={project.links} />
-				{project.detailHref ? (
-					<Link
-						href={project.detailHref}
-						className="inline-flex items-center gap-1 text-sm font-medium text-accent hover:gap-1.5"
-					>
-						Full write-up
-						<FiArrowRight className="h-4 w-4 transition-all" />
-					</Link>
-				) : null}
-			</div>
-		</article>
-	);
-}
-
-export default function ProjectsPage() {
-	const jump = [
-		...handsOnSections.map((s) => ({ id: s.id, label: s.label })),
-		{ id: "contributions", label: contributionsIntro.label },
-	];
 	return (
 		<>
 			<main id="main-content" tabIndex={-1} className="mx-auto max-w-4xl px-5 sm:px-8">
-				<section className="pb-6 pt-12 sm:pt-16">
-					<h1 className="font-serif text-4xl font-semibold text-ink sm:text-5xl">{handsOnIntro.title}</h1>
-					<p className="mt-3 max-w-3xl text-lg leading-relaxed text-muted">{handsOnIntro.lead}</p>
-					<nav aria-label="Sections" className="mt-6 flex flex-wrap gap-2">
-						{jump.map((j) => (
-							<a
-								key={j.id}
-								href={`#${j.id}`}
-								className="rounded-full border border-border bg-surface px-3 py-1 text-sm text-muted transition-colors hover:border-accent hover:text-accent"
-							>
-								{j.label}
-							</a>
+				<section aria-labelledby="page-title" className="pb-10 pt-12 sm:pt-16">
+					<h1 id="page-title" className="font-serif text-4xl font-semibold text-ink sm:text-5xl">
+						{handsOnIntro.title}
+					</h1>
+					<p className="mt-4 max-w-3xl text-lg leading-relaxed text-muted">{handsOnIntro.lead}</p>
+
+					<h2 className="mt-9 font-sans text-xs font-semibold uppercase tracking-wider text-muted">At a glance</h2>
+					<ul className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3">
+						{tiles.map((t) => (
+							<li key={t.label}>
+								<a
+									href={t.href}
+									className="flex h-full flex-col rounded-xl border border-border bg-surface p-4 shadow-soft transition-colors hover:border-accent/50"
+								>
+									<span className="font-serif text-2xl font-semibold text-accent sm:text-3xl">{t.value}</span>
+									<span className="mt-1 text-sm leading-snug text-muted">{t.label}</span>
+								</a>
+							</li>
 						))}
-					</nav>
+					</ul>
+
+					<h2 className="mt-10 font-sans text-xs font-semibold uppercase tracking-wider text-muted">
+						Projects on this page
+					</h2>
+					<ul className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3">
+						{index.map(({ p, cs }) => {
+							const Icon = cs.Icon;
+							return (
+								<li key={p.id}>
+									<a
+										href={`#${p.id}`}
+										className="group flex h-full flex-col overflow-hidden rounded-xl border border-border bg-surface shadow-soft transition-shadow hover:shadow-lift"
+									>
+										<span className={`relative block aspect-[16/10] w-full overflow-hidden border-b border-border ${cs.bg}`}>
+											{p.thumb ? (
+												<Image
+													src={p.thumb.src}
+													alt=""
+													fill
+													sizes="(min-width: 896px) 280px, (min-width: 640px) 33vw, 50vw"
+													className="object-cover"
+												/>
+											) : (
+												<span className={`flex h-full items-center justify-center ${cs.text}`}>
+													<Icon className="h-9 w-9" aria-hidden />
+												</span>
+											)}
+										</span>
+										<span className="flex flex-1 flex-col p-3">
+											<span className="text-sm font-semibold leading-snug text-ink group-hover:text-accent">
+												{p.title.split(":")[0]}
+											</span>
+											<span className="mt-0.5 text-xs text-muted">{p.dates}</span>
+										</span>
+									</a>
+								</li>
+							);
+						})}
+					</ul>
 				</section>
 
 				{handsOnSections.map((section) => {
@@ -174,7 +110,7 @@ export default function ProjectsPage() {
 							id={section.id}
 							tabIndex={-1}
 							aria-labelledby={`${section.id}-heading`}
-							className="scroll-mt-24 border-t border-border py-10"
+							className="scroll-mt-24 border-t border-border py-12"
 						>
 							<FadeIn>
 								<div className="flex items-center gap-3">
@@ -185,16 +121,16 @@ export default function ProjectsPage() {
 										<Icon className="h-5 w-5" />
 									</span>
 									<div>
-										<h2 id={`${section.id}-heading`} className="font-serif text-2xl font-semibold text-ink">
+										<h2 id={`${section.id}-heading`} className="font-serif text-2xl font-semibold text-ink sm:text-3xl">
 											{section.label}
 										</h2>
 										<p className="text-muted">{section.tagline}</p>
 									</div>
 								</div>
 							</FadeIn>
-							<div className="mt-6 space-y-6">
+							<div className="mt-8 space-y-10">
 								{section.projects.map((p) => (
-									<ProjectCard key={p.id} project={p} barL={cs.barL} />
+									<ProjectCard key={p.id} project={p} cs={cs} />
 								))}
 							</div>
 						</section>
@@ -205,15 +141,15 @@ export default function ProjectsPage() {
 					id="contributions"
 					tabIndex={-1}
 					aria-labelledby="contributions-heading"
-					className="scroll-mt-24 border-t border-border py-10"
+					className="scroll-mt-24 border-t border-border py-12"
 				>
 					<FadeIn>
-						<h2 id="contributions-heading" className="font-serif text-2xl font-semibold text-ink">
+						<h2 id="contributions-heading" className="font-serif text-2xl font-semibold text-ink sm:text-3xl">
 							{contributionsIntro.label}
 						</h2>
 						<p className="text-muted">{contributionsIntro.tagline}</p>
 					</FadeIn>
-					<ul className="mt-5 divide-y divide-border/70 rounded-2xl border border-border bg-surface px-5 shadow-soft">
+					<ul className="mt-6 divide-y divide-border/70 rounded-2xl border border-border bg-surface px-5 shadow-soft">
 						{contributions.map((c) => (
 							<li key={c.title} className="py-4">
 								<div className="flex flex-wrap items-baseline justify-between gap-x-3">

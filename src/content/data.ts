@@ -409,6 +409,20 @@ export const items: PortfolioItem[] = [
 		links: [{ label: "docs.seattlesolvers.com", href: "https://docs.seattlesolvers.com" }],
 	},
 	{
+		id: "tia",
+		// What TIA does, never how: the method is patent pending and stays
+		// undisclosed (no libraries, no technique) until it is meant to be public.
+		title: "TIA: Text-in-Image Accessibility Checker",
+		role: "Sole Developer",
+		start: "2026",
+		end: "present",
+		category: "software",
+		badge: "Patent pending",
+		description:
+			"Checks whether text inside images (banners, screenshots, social cards, ads) meets WCAG contrast, giving Pass, Fail or Review for each piece of text. A free public beta with an HTTP API and an MCP server.",
+		links: [{ label: "tia.dohunkim.xyz", href: "https://tia.dohunkim.xyz" }],
+	},
+	{
 		id: "a11y-checker",
 		title: "A11y Checker: Congressional App Challenge, 2nd place",
 		start: "2021",
