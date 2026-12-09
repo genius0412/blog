@@ -28,6 +28,10 @@ export type ProjectMedia =
 export type HandsOnProject = {
 	id: string;
 	title: string;
+	/** Short name for the project index. */
+	name: string;
+	/** What it is, in a few words, for the project index. */
+	summary: string;
 	/** One plain-language sentence: what this is, for someone outside FTC. */
 	tagline: string;
 	/** Team or organization, and the season or setting. */
@@ -112,6 +116,8 @@ export const handsOnSections: HandsOnSection[] = [
 		projects: [
 			{
 				id: "dsim",
+				name: "DSIM",
+				summary: "Online driving simulator for FTC, with ranked play",
 				title: "DSIM: an online FTC driving simulator",
 				tagline:
 					"Drive the current FTC game in a web browser, alone or in ranked matches against other players, with no robot and no field.",
@@ -172,6 +178,8 @@ export const handsOnSections: HandsOnSection[] = [
 			},
 			{
 				id: "tia",
+				name: "TIA",
+				summary: "Checks the contrast of text inside images",
 				title: "TIA: checking the text inside images",
 				tagline:
 					"Accessibility checkers read a page's code, so text that is part of an image goes unchecked. TIA checks it.",
@@ -227,6 +235,8 @@ export const handsOnSections: HandsOnSection[] = [
 			},
 			{
 				id: "a11y-checker",
+				name: "A11y Checker",
+				summary: "Desktop app that audits web pages for accessibility",
 				title: "A11y Checker",
 				tagline: "A desktop app that audits a web page for accessibility problems, built in sixth grade.",
 				context: "2021 Congressional App Challenge",
@@ -266,6 +276,8 @@ export const handsOnSections: HandsOnSection[] = [
 		projects: [
 			{
 				id: "decode-robot",
+				name: "DECODE robot",
+				summary: "Drivetrain, lift, localization and auto-aim",
 				title: "DECODE robot: drivetrain, lift and aiming software",
 				tagline:
 					"A robot that collects balls and launches them into a goal. I designed its drivetrain and lift, and wrote the code that tracks where it is and aims the shot.",
@@ -324,6 +336,8 @@ export const handsOnSections: HandsOnSection[] = [
 			},
 			{
 				id: "horizon",
+				name: "Horizon & Zenith",
+				summary: "World-record alliance; auto routine planner",
 				title: "Horizon: a world-record alliance, and the Zenith auto planner",
 				tagline: "A new community team that set an unofficial BIOBUZZ world record in its first season.",
 				context: "FTC #36596 Horizon, a community team (Portland, OR) · BIOBUZZ season",
@@ -367,6 +381,8 @@ export const handsOnSections: HandsOnSection[] = [
 			},
 			{
 				id: "into-the-deep-claw",
+				name: "Into the Deep claw",
+				summary: "One mechanism through four CAD versions",
 				title: "Into the Deep: one claw, four versions",
 				tagline: "Designing, testing and redesigning one mechanism until it worked on a Worlds robot.",
 				context: "FTC #22489 Galactic Narwhal Chicken Effect (Diamond) · Into the Deep season",
