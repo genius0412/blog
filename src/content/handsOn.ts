@@ -63,8 +63,6 @@ export type HandsOnProject = {
 	detailHref?: string;
 	/** Show DSIM's live player and match counts (fetched at render time). */
 	liveStats?: "dsim";
-	/** Image for the project index at the top of the page. */
-	thumb?: ProjectImage;
 };
 
 export type HandsOnSection = {
@@ -76,27 +74,14 @@ export type HandsOnSection = {
 	projects: HandsOnProject[];
 };
 
-/** Headline numbers at the top. `live` values come from DSIM's stats API and
- *  are left out, not faked, when it can't be reached. */
-export type Highlight = { label: string; href: string } & ({ value: string } | { live: "dsimUsers" | "dsimGames" });
-
 /** Smaller ongoing contributions: one line each, no card. */
 export type Contribution = { title: string; role: string; description: string; link?: Link };
 
 export const handsOnIntro = {
-	title: "Hands-On Projects",
+	title: "Projects",
 	lead:
-		"Things I've designed, built and programmed: competition robots, a driving simulator thousands of FTC students practice on, and tools that check whether text people publish can be read. Each project says what I did myself, what came of it, and where to check the work.",
+		"Things I've designed, built and programmed. Each write-up shows the work, says what I did myself on team projects, and links to the code, CAD or live product so you can check it.",
 };
-
-export const highlights: Highlight[] = [
-	{ live: "dsimUsers", label: "players have signed up for DSIM, my driving simulator", href: "#dsim" },
-	{ live: "dsimGames", label: "matches played on DSIM", href: "#dsim" },
-	{ value: "401", label: "points: unofficial BIOBUZZ world record, with an alliance partner", href: "#horizon" },
-	{ value: "1st", label: "Control Award, Michiana Premier Event 2026", href: "#decode-robot" },
-	{ value: "2nd", label: "Congressional App Challenge 2021, built in sixth grade", href: "#a11y-checker" },
-	{ value: "Worlds", label: "FIRST World Championship 2025, Jemison Division", href: "#into-the-deep-claw" },
-];
 
 const claw = (v: number, width: number, height: number, label: string, note: string, alt: string) => ({
 	src: `/images/projects/claw-v${v}.jpg`,
@@ -169,12 +154,6 @@ export const handsOnSections: HandsOnSection[] = [
 				],
 				detailHref: "/projects/dsim",
 				liveStats: "dsim",
-				thumb: {
-					src: "/images/projects/dsim-biobuzz-3d.jpg",
-					width: 1600,
-					height: 900,
-					alt: "",
-				},
 			},
 			{
 				id: "tia",
@@ -231,7 +210,6 @@ export const handsOnSections: HandsOnSection[] = [
 					{ label: "API docs", href: "https://tia.dohunkim.xyz/docs/api" },
 					{ label: "MCP server docs", href: "https://tia.dohunkim.xyz/docs/mcp" },
 				],
-				thumb: { src: "/images/projects/tia-home.jpg", width: 1600, height: 833, alt: "" },
 			},
 			{
 				id: "a11y-checker",
@@ -264,7 +242,6 @@ export const handsOnSections: HandsOnSection[] = [
 				},
 				tools: ["TypeScript", "React", "Electron", "Express", "pa11y"],
 				links: [{ label: "Demo video (YouTube)", href: "https://youtu.be/qvqzYHCsRM8" }],
-				thumb: { src: "/images/projects/a11y-checker-2021.jpg", width: 1600, height: 655, alt: "" },
 			},
 		],
 	},
@@ -377,7 +354,6 @@ export const handsOnSections: HandsOnSection[] = [
 					{ label: "Zenith docs", href: "https://libraries.horizon36596.org/zenith/" },
 					{ label: "horizon36596.org", href: "https://horizon36596.org" },
 				],
-				thumb: { src: "/images/projects/zenith-editor.jpg", width: 1600, height: 1000, alt: "" },
 			},
 			{
 				id: "into-the-deep-claw",
@@ -415,16 +391,10 @@ export const handsOnSections: HandsOnSection[] = [
 					},
 					{ label: "Worlds robot code (GitHub)", href: "https://github.com/GNCE/22489IntoTheDeepWorlds" },
 				],
-				thumb: { src: "/images/projects/claw-v4.jpg", width: 600, height: 600, alt: "" },
 			},
 		],
 	},
 ];
-
-export const contributionsIntro = {
-	label: "For other teams",
-	tagline: "Ongoing work on tools and teaching that other FTC teams use.",
-};
 
 export const contributions: Contribution[] = [
 	{
