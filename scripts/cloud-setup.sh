@@ -24,6 +24,10 @@ install_tectonic() {
 	"$HOME/.local/bin/tectonic" --version
 }
 
+# Next generates this gitignored file on its first dev, build or lint. Without it,
+# `tsc` can't resolve image imports and fails on a fresh clone.
+[ -f next-env.d.ts ] || printf '/// <reference types="next" />\n/// <reference types="next/image-types/global" />\n' > next-env.d.ts
+
 install_tectonic &
 tectonic_job=$!
 yarn install --frozen-lockfile --non-interactive --silent
