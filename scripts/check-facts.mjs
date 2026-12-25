@@ -96,7 +96,8 @@ section("Public GitHub repositories, recently pushed", async (print) => {
 section("Links on the site and résumé", async (print) => {
 	const files = ["src/content/data.ts", "src/content/handsOn.ts", "resume/resume.tex"];
 	const text = files.map((f) => fs.readFileSync(path.join(root, f), "utf8")).join("\n");
-	const urls = [...new Set(text.match(/https?:\/\/[^\s"'}`<>)]+/g))];
+	// Skip URLs built from a template (`https://…/${id}`): they aren't links by themselves.
+	const urls = [...new Set(text.match(/https?:\/\/[^\s"'}`<>)]+/g))].filter((u) => !u.includes("${"));
 	const bad = [];
 	await Promise.all(
 		urls.map(async (u) => {
@@ -108,7 +109,7 @@ section("Links on the site and résumé", async (print) => {
 			}
 		}),
 	);
-	print(`${urls.length} checked, ${bad.length} to look at (403, 429 and 999 usually mean the site blocks scripts)`);
+	print(`${urls.length} checked, ${bad.length} to look at (403, 429 and 999 usually mean the site blocks scripts; in the cloud, github.com is limited to this repository)`);
 	bad.forEach((b) => print(b));
 });
 
