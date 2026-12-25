@@ -180,7 +180,8 @@ export const items: PortfolioItem[] = [
 		category: "robotics",
 		featured: true,
 		description:
-			"Earned 2nd place for the Motivate Award at the FIRST Tech Challenge World Championship.",
+			"Earned 2nd place for the Motivate Award at the FIRST Tech Challenge World Championship with team #22489.",
+		links: [{ label: "Robot code (GitHub)", href: "https://github.com/GNCE/22489IntoTheDeepWorlds" }],
 	},
 	{
 		id: "mti-2026",
