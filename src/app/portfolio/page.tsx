@@ -11,7 +11,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
 	title: "Portfolio",
 	description:
-		"Everything Dohun Kim works on, by area: math research, FTC robotics, competition math, competitive programming, software, music, and athletics.",
+		"Everything Dohun Kim works on, by area: math research, FTC robotics, software, competition math, competitive programming, music, and athletics.",
 	path: "/portfolio",
 });
 
@@ -22,7 +22,7 @@ export default function PortfolioPage() {
 				<section className="pb-8 pt-12 sm:pt-16">
 					<h1 className="font-serif text-4xl font-semibold text-ink sm:text-5xl">Portfolio</h1>
 					<p className="mt-3 max-w-2xl text-lg text-muted">
-						Everything, by area: research, robotics, math, code, music, and athletics.
+						Everything, by area: research, robotics, software, math, music, and athletics.
 						Items with a write-up open into their own page.
 					</p>
 					<div className="mt-6 flex flex-wrap gap-2">

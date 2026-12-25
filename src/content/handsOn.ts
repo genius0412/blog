@@ -93,7 +93,7 @@ const claw = (v: number, width: number, height: number, label: string, note: str
 	alt,
 });
 
-/** Gallery order: featured first, then the rest. */
+/** Gallery order: featured first, then the rest, with older work last. */
 export const projects: HandsOnProject[] = [
 	{
 		id: "dsim",
@@ -183,6 +183,7 @@ export const projects: HandsOnProject[] = [
 			"Published where it can be wrong, so people know which results to check by hand.",
 		],
 		results: [
+			"3rd place, 2026 Congressional App Challenge (Massachusetts's 5th District).",
 			"Patent pending (U.S. provisional application, 2026).",
 			"Live as a free public beta: web app, HTTP API and MCP server.",
 		],
@@ -219,15 +220,15 @@ export const projects: HandsOnProject[] = [
 		name: "Horizon & Zenith",
 		summary: "World-record alliance; auto routine planner",
 		title: "Horizon: a world-record alliance, and the Zenith auto planner",
-		tagline: "A new community team that set an unofficial BIOBUZZ world record in its first season.",
+		tagline: "A new community team that set the BIOBUZZ world record in its first season.",
 		context: "FTC #36596 Horizon, a community team (Portland, OR) · BIOBUZZ season",
 		dates: "2026–present",
 		role: "Programming, business & CAD · Zenith developer",
 		cover: {
 			kind: "youtube",
-			id: "R7aMMV7TSXI",
-			title: "Unofficial BIOBUZZ world record: 401 points",
-			caption: "The 401-point match, allied with 12808 ReVamped Robotics.",
+			id: "OWhxMzci9P4",
+			title: "BIOBUZZ world record: 354 points",
+			caption: "The 354-point match, allied with 25631 Proxima Nova: Silicon Forest League Meet 2, December 12, 2026.",
 		},
 		why:
 			"An autonomous routine is normally written as Java code and tested by redeploying to the robot. Zenith, the team's open-source planner, lets a team draw the routine on the field instead.",
@@ -236,10 +237,17 @@ export const projects: HandsOnProject[] = [
 			"Worked on Zenith's web editor and its planning core: teams draw a routine on the field, check it against the field, the match period and their robot's limits, and run it on the robot through Pedro Pathing without editing Java.",
 		],
 		results: [
-			"Unofficial BIOBUZZ world record: 401 points, allied with 12808 ReVamped Robotics.",
-			"Silicon Forest League Meet 1: ranked 1st (4–1), with a non-penalty OPR of 155.0, then 2nd in the world.",
+			"BIOBUZZ world record: 354 points without penalties in an official match, allied with 25631 Proxima Nova (December 12, 2026).",
+			"Before that, an unofficial record of 401 points, allied with 12808 ReVamped Robotics.",
+			"Silicon Forest League Meets 1 and 2: ranked 1st at both (9–1 overall). Non-penalty OPR was 155.0 after the first, then 2nd in the world, and 171.2 after the second.",
 		],
 		media: [
+			{
+				kind: "youtube",
+				id: "R7aMMV7TSXI",
+				title: "Unofficial BIOBUZZ world record: 401 points",
+				caption: "The earlier, unofficial 401-point match, allied with 12808 ReVamped Robotics.",
+			},
 			{
 				kind: "image",
 				src: "/images/projects/zenith-editor.jpg",
@@ -251,7 +259,7 @@ export const projects: HandsOnProject[] = [
 		],
 		tools: ["Onshape", "TypeScript", "React", "Pedro Pathing"],
 		links: [
-			{ label: "World-record match (YouTube)", href: "https://www.youtube.com/watch?v=R7aMMV7TSXI" },
+			{ label: "World-record match (YouTube)", href: "https://www.youtube.com/watch?v=OWhxMzci9P4" },
 			{ label: "FTCScout", href: "https://ftcscout.org/teams/36596" },
 			{ label: "Zenith docs", href: "https://libraries.horizon36596.org/zenith/" },
 			{ label: "horizon36596.org", href: "https://horizon36596.org" },
@@ -356,39 +364,6 @@ export const projects: HandsOnProject[] = [
 			},
 			{ label: "Worlds robot code (GitHub)", href: "https://github.com/GNCE/22489IntoTheDeepWorlds" },
 		],
-	},
-	{
-		id: "a11y-checker",
-		themes: ["accessibility"],
-		thumb: { src: "/images/projects/a11y-checker-2021.jpg", position: "left top" },
-		name: "A11y Checker",
-		summary: "Desktop app that audits web pages for accessibility",
-		title: "A11y Checker",
-		tagline: "A desktop app that audits a web page for accessibility problems, built in sixth grade.",
-		context: "2021 Congressional App Challenge",
-		dates: "2021",
-		role: "Developer",
-		cover: {
-			kind: "image",
-			src: "/images/projects/a11y-checker-2021.jpg",
-			width: 1600,
-			height: 655,
-			alt: "A11y Checker auditing github.com in 2021: counts of 11 errors, 92 warnings and 384 notices, and red error cards naming WCAG 2 AA rules, including a contrast ratio of 4.42 to 1 where 4.5 to 1 is required, each with the HTML that breaks it.",
-			caption:
-				"A11y Checker auditing github.com in October 2021: errors, warnings and notices, each with the WCAG rule it breaks and the HTML that breaks it.",
-		},
-		did: [
-			"Built a desktop app, with Electron and React, where you enter a web address and get the page's accessibility problems sorted into errors, warnings and notices.",
-			"Wrote the small Express server behind it, which runs automated WCAG 2 AA checks on the page with pa11y.",
-		],
-		results: ["2nd place, 2021 Congressional App Challenge (Office of Rep. Katherine Clark)."],
-		thread: {
-			text: "What it couldn't see: it read a page's code, so text inside images was invisible to it. Five years later, that gap became TIA.",
-			id: "tia",
-			label: "See TIA (2026)",
-		},
-		tools: ["TypeScript", "React", "Electron", "Express", "pa11y"],
-		links: [{ label: "Demo video (YouTube)", href: "https://youtu.be/qvqzYHCsRM8" }],
 	},
 	{
 		id: "voya",
@@ -510,6 +485,39 @@ export const projects: HandsOnProject[] = [
 		did: ["One of the main contributors."],
 		tools: ["Onshape"],
 		links: [{ label: "ftcdesign.org", href: "https://www.ftcdesign.org" }],
+	},
+	{
+		id: "a11y-checker",
+		themes: ["accessibility"],
+		thumb: { src: "/images/projects/a11y-checker-2021.jpg", position: "left top" },
+		name: "A11y Checker",
+		summary: "Desktop app that audits web pages for accessibility",
+		title: "A11y Checker",
+		tagline: "A desktop app that audits a web page for accessibility problems, built in sixth grade.",
+		context: "2021 Congressional App Challenge",
+		dates: "2021",
+		role: "Developer",
+		cover: {
+			kind: "image",
+			src: "/images/projects/a11y-checker-2021.jpg",
+			width: 1600,
+			height: 655,
+			alt: "A11y Checker auditing github.com in 2021: counts of 11 errors, 92 warnings and 384 notices, and red error cards naming WCAG 2 AA rules, including a contrast ratio of 4.42 to 1 where 4.5 to 1 is required, each with the HTML that breaks it.",
+			caption:
+				"A11y Checker auditing github.com in October 2021: errors, warnings and notices, each with the WCAG rule it breaks and the HTML that breaks it.",
+		},
+		did: [
+			"Built a desktop app, with Electron and React, where you enter a web address and get the page's accessibility problems sorted into errors, warnings and notices.",
+			"Wrote the small Express server behind it, which runs automated WCAG 2 AA checks on the page with pa11y.",
+		],
+		results: ["2nd place, 2021 Congressional App Challenge (Office of Rep. Katherine Clark)."],
+		thread: {
+			text: "What it couldn't see: it read a page's code, so text inside images was invisible to it. Five years later, that gap became TIA.",
+			id: "tia",
+			label: "See TIA (2026)",
+		},
+		tools: ["TypeScript", "React", "Electron", "Express", "pa11y"],
+		links: [{ label: "Demo video (YouTube)", href: "https://youtu.be/qvqzYHCsRM8" }],
 	},
 ];
 

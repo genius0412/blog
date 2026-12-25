@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "resume": "node scripts/build-resume.mjs",
+    "check-facts": "node scripts/check-facts.mjs"
   },
   "dependencies": {
     "markdown-to-jsx": "^7.4.5",

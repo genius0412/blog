@@ -5,6 +5,7 @@ import type { Metadata } from "next";
 import { FiDownload } from "react-icons/fi";
 import Footer from "@/components/Footer";
 import { pageMetadata } from "@/lib/seo";
+import resumeMeta from "@/content/resumeMeta.json";
 
 export const metadata: Metadata = pageMetadata({
 	title: "Résumé",
@@ -43,7 +44,7 @@ function resumeVersion(): string {
 
 // Plain, document-first résumé page (spec §7). Displays the uploaded
 // public/Dohun_Kim_Resume.pdf with a prominent Download button. No generation
-// step — to update, rebuild resume/resume.tex and copy it over that file.
+// step here: to update, edit resume/resume.tex and run `yarn resume`.
 export default function ResumePage() {
 	const v = resumeVersion();
 	const pdfUrl = v ? `/${RESUME_FILE}?v=${v}` : `/${RESUME_FILE}`;
@@ -68,7 +69,7 @@ export default function ResumePage() {
 				</div>
 				<p className="mt-3 text-sm text-muted">
 					Last updated:{" "}
-					<code className="rounded bg-accent-soft px-1 py-0.5 text-accent">2026-11-27</code>
+					<code className="rounded bg-accent-soft px-1 py-0.5 text-accent">{resumeMeta.updated}</code>
 				</p>
 			</main>
 			<Footer />

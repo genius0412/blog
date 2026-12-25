@@ -1,6 +1,6 @@
 \documentclass[letterpaper,11pt]{article}
 
-\usepackage[top=0.35in,bottom=0.35in,left=0.55in,right=0.55in]{geometry}
+\usepackage[top=0.32in,bottom=0.3in,left=0.55in,right=0.55in]{geometry}
 \usepackage{titlesec}
 \usepackage{enumitem}
 \usepackage{xcolor}
@@ -21,7 +21,7 @@
 \titleformat{\section}
   {\color{themecolor}\normalfont\large\bfseries}
   {}{0em}{}[\color{themecolor}\titlerule]
-\titlespacing*{\section}{0pt}{5pt}{6pt}
+\titlespacing*{\section}{0pt}{4pt}{5pt}
 
 % ---- Helpers ----
 % A two-column row on a single line: left text flush-left, right flush-right.
@@ -41,6 +41,9 @@
 
 \setlist[itemize]{leftmargin=1.2em,topsep=2pt,itemsep=1pt,parsep=0pt}
 
+% DSIM's live player and match counts, written by scripts/build-resume.mjs.
+\input{dsim-stats.tex}
+
 \begin{document}
 
 % ---------------- Header ----------------
@@ -56,7 +59,7 @@
 \textbf{Coursework \& Exams:} AP Physics C: Mechanics and E\&M (A, 5); AP Calculus BC (5); AP Computer Science A (5); AP Statistics (A, 5); AP World History (A, 5).
 \vspace{2pt}
 
-\entry{Harvard Extension School}{Cambridge, MA}{Multivariable Calculus (in progress)}{Fall 2026}
+\entry{Harvard Extension School}{Cambridge, MA}{Multivariable Calculus}{Fall 2026}
 \vspace{2pt}
 
 \entry{Hanyang University --- Gifted \& Talented Center for Informatics}{Seoul, South Korea}{Advanced Course in Informatics}{2020 -- 2021}
@@ -66,33 +69,18 @@
 
 % ---------------- Research & Publications ----------------
 \section{Research \& Publications}
-\tworow{\textbf{MIT PRIMES STEP --- Senior Group, Mathematics Research}}{\textit{2024 -- Present}}
-\vspace{2pt}
-Co-authored two papers with original results in combinatorics and discrete structures.
+\tworow{\textbf{MIT PRIMES STEP --- Senior Group (Co-author of Two Combinatorics Papers)}}{\textit{2024 -- 2025}}
 \begin{itemize}
-  \item \textit{Mathematics of Gozinta Boxes} --- under revision at Mathematics Magazine; \href{https://arxiv.org/abs/2508.18277}{arXiv:2508.18277}
   \item \textit{Chip-Firing on Infinite $k$-ary Trees} --- Enumerative Combinatorics and Applications (2026); \href{https://arxiv.org/abs/2501.06675}{arXiv:2501.06675}
+  \item \textit{Mathematics of Gozinta Boxes} --- under revision at Mathematics Magazine; \href{https://arxiv.org/abs/2508.18277}{arXiv:2508.18277}
 \end{itemize}
 
-% ---------------- Leadership & Activities ----------------
-\section{Leadership \& Activities}
+% ---------------- Robotics ----------------
+\section{Robotics}
 \tworow{\textbf{FIRST Tech Challenge --- 36596 Horizon (Programming, Business \& CAD)}}{\textit{2026 -- Present}}
 \begin{itemize}
-  \item Set an \textbf{unofficial BIOBUZZ world record} of 401 points, allied with 12808 ReVamped Robotics.
-  \item \textbf{Silicon Forest League Meet 1:} ranked \textbf{1st} (4--1); non-penalty OPR of 155.0, then \textbf{\#2 in the world}.
-\end{itemize}
-\vspace{2pt}
-\tworow{\textbf{FIRST Tech Challenge --- 22489 Galactic Narwhal Chicken Effect (Diamond)}}{\textit{2024 -- 2026}}
-\begin{itemize}
-  \item Co-Captain (2025--2026) and team member (2024--2025); led strategy, software, and CAD, and designed the drivetrain and clutch power-take-off lift (\href{https://cad.onshape.com/documents/8dbb6ec5b64ba5d9556668ce/w/7242710ea56febb23e213c1a/e/cf81280e74517a36b814bdf1}{open-source on Onshape}).
-  \item Team earned \textbf{2nd place for the Motivate Award} at the World Championship (Jemison Division).
-  \item \textbf{Multinational Tech Invitational 2026:} won the \textbf{inaugural Mechatronics Synergy Award}.
-  \item \textbf{Michiana Premier Event 2026:} Croft Division Finalist (alliance partner); \textbf{1st place, Control Award}.
-\end{itemize}
-\vspace{2pt}
-\tworow{\textbf{Volunteer FLL Mentor --- Teams ``Butterfly Effect'' \& ``Lego Impossible''}}{\textit{2024 -- 2026}}
-\begin{itemize}
-  \item Both teams advanced to the state championship (Butterfly Effect 2024, Lego Impossible 2025).
+  \item Set the \textbf{BIOBUZZ world record} of 354 points (\href{https://www.youtube.com/watch?v=OWhxMzci9P4}{Dec.\ 2026}), allied with 25631 Proxima Nova.
+  \item \textbf{Silicon Forest League:} \textbf{1st} at both meets so far (9--1); reached \textbf{\#2 in the world} by non-penalty OPR.
 \end{itemize}
 \vspace{2pt}
 \tworow{\textbf{Weston Robotics --- Planning Council \& Program-Wide Mentor}}{\textit{2026 -- Present}}
@@ -100,33 +88,46 @@ Co-authored two papers with original results in combinatorics and discrete struc
   \item Mentor FTC teams on motor control, PID tuning, battery voltage compensation, and path following.
 \end{itemize}
 \vspace{2pt}
+\tworow{\textbf{FIRST Tech Challenge --- 22489 Galactic Narwhal Chicken Effect (Diamond)}}{\textit{2024 -- 2026}}
+\begin{itemize}
+  \item Co-Captain (2025--2026) and team member (2024--2025); led strategy, software, and CAD, and designed the drivetrain and clutch power-take-off lift (\href{https://cad.onshape.com/documents/8dbb6ec5b64ba5d9556668ce/w/7242710ea56febb23e213c1a/e/cf81280e74517a36b814bdf1}{open-source on Onshape}).
+  \item \textbf{Multinational Tech Invitational 2026:} won the \textbf{inaugural Mechatronics Synergy Award}.
+  \item \textbf{Michiana Premier Event 2026:} \textbf{1st place, Control Award}; Croft Division Finalist (alliance partner).
+  \item \textbf{World Championship 2025} (Jemison Division): \textbf{2nd place, Motivate Award}.
+\end{itemize}
+\vspace{2pt}
+\tworow{\textbf{Volunteer FLL Mentor} --- two teams, both advanced to the state championship}{\textit{2024 -- 2026}}
+
+% ---------------- Selected Projects ----------------
+\section{Selected Projects}
+\begin{itemize}
+  \item \textbf{DSIM} (\href{https://www.playdsim.com}{playdsim.com}) --- \textbf{\dsimplayers+} players and \textbf{\dsimmatches+} matches played. \textbf{Founder \& Main Programmer} of an online FTC driving simulator with solo, co-op and ranked 1v1/2v2 play: authoritative WebSocket server, deterministic 2D/3D physics and scoring, and a Glicko-2 ranked ladder; 8,100+ automated checks.
+  % TIA: what it does, never how (patent pending).
+  \item \textbf{TIA} (\href{https://tia.dohunkim.xyz}{tia.dohunkim.xyz}) --- checks the contrast of text inside images; \textbf{3rd place}, 2026 Congressional App Challenge (MA-05). Sole developer; patent pending.
+  \item \textbf{A11y Checker} (\href{https://youtu.be/qvqzYHCsRM8}{demo}) --- web accessibility checker; \textbf{2nd place}, 2021 Congressional App Challenge.
+  \item \textbf{ConfigLib} --- Admin and major contributor for an open-source library of Onshape parts for FTC teams.
+\end{itemize}
+
+% ---------------- Leadership & Activities ----------------
+\section{Leadership \& Activities}
+\tworow{\textbf{Weston Math Team --- Assistant Captain}}{\textit{2026 -- Present}}
+\vspace{3pt}
 \tworow{\textbf{Empower Initiative --- Officer (Website Coordinator) \& Tutor}}{\textit{2024 -- Present}}
 \begin{itemize}
   \item Built and maintain the public site (\href{https://empowerinit.org}{empowerinit.org}) for a student-run tutoring nonprofit.
 \end{itemize}
 \vspace{2pt}
-\tworow{\textbf{Weston Math Team --- Assistant Captain}}{\textit{2026 -- Present}}
-\vspace{4pt}
 \tworow{\textbf{Weston Town Criers (A Cappella), Concert Choir \& Jazz Choir; Tennis}}{\textit{2024 -- Present}}
 \begin{itemize}
-  \item Featured soloist on ``500 Miles'' (2025--2026).
-  \item Selected for MMEA Senior Districts as bass (2024, 2025 \& 2026), with an All-State recommendation (2026).
+  \item Soloist, ``500 Miles'' (2025--2026); MMEA Senior Districts, bass (2024--2026); All-State recommendation (2026).
 \end{itemize}
 
 % ---------------- Honors & Awards ----------------
 \section{Honors \& Awards}
 \begin{itemize}
-  \item \textbf{AMC 10A:} 141/150 (2024) \quad$\bullet$\quad \textbf{AIME II:} 9/15 (2025) \quad$\bullet$\quad MAML Olympiad Level 1: 2nd in MA (24/25).
   \item \textbf{USACO:} advanced to Gold Division, 900/1000 (2026) \quad$\bullet$\quad \textbf{Codeforces:} Expert, max rating 1737.
+  \item \textbf{AIME II:} 9/15 (2025) \quad$\bullet$\quad \textbf{AMC 10A:} 141/150 (2024) \quad$\bullet$\quad MAML Olympiad Level 1: 2nd in MA (24/25).
   \item Korean Olympiad in Informatics: Silver Award (National 2021; Regional 2021 \& 2022).
-\end{itemize}
-
-% ---------------- Selected Projects ----------------
-\section{Selected Projects}
-\begin{itemize}
-  \item \textbf{DSIM} (\href{https://www.playdsim.com}{playdsim.com}) --- \textbf{3,200+} players and \textbf{290,000+} matches played. \textbf{Founder \& Main Programmer} of an online FTC driving simulator with solo, co-op and ranked 1v1/2v2 play: authoritative WebSocket server, deterministic 2D/3D physics and scoring, and a Glicko-2 ranked ladder; 8,100+ automated checks.
-  \item \textbf{A11y Checker} (\href{https://youtu.be/qvqzYHCsRM8}{demo}) --- web accessibility checker; \textbf{2nd place}, 2021 Congressional App Challenge.
-  \item \textbf{ConfigLib} --- Admin and major contributor for an open-source library of Onshape parts for FTC teams.
 \end{itemize}
 
 \end{document}

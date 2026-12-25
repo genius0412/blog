@@ -11,11 +11,18 @@ Package manager is **yarn** (see `yarn.lock`).
 - `yarn start` — serve the production build
 - `yarn lint` — Next.js / ESLint (config extends `next/core-web-vitals`)
 
+- `yarn resume` — rebuild the résumé PDF (refreshes DSIM's counts, enforces one page, copies to `public/`)
+- `yarn check-facts` — print what public sources say about the facts here (FTCScout, YouTube, Codeforces, arXiv, links)
+
 There is no test suite. To type-check in isolation, `npx tsc --noEmit` — but note `tsconfig.json` includes `.next/types/**`, so stale generated types from a previous build can produce phantom errors; `rm -rf .next` first for a clean signal on source only.
 
 ## Environment
 
 The **blog** half requires an **Upstash Redis** connection. `Redis.fromEnv()` reads `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` from the environment (put them in `.env`, which is gitignored). The blog pages read Redis **at build time** (for static generation), so `yarn build` fails without these vars — even though the rest of the site (home, portfolio, detail, resume) builds fine without them. On Vercel the vars are set.
+
+## When Dohun shares news about themselves
+
+Anything Dohun says about what they've done (an award, a result, a role that started or ended) is a request to update **both the website and the résumé**, everywhere it appears. Follow `docs/keeping-current.md`: it maps each fact to its files and sets the ordering rules. It also covers the weekly check for news.
 
 ## Architecture
 
@@ -25,7 +32,7 @@ Light-only, warm theme. Design tokens (palette `bg`/`surface`/`border`/`ink`/`mu
 
 ### Content data module (single source of truth)
 
-`src/content/data.ts` holds every portfolio item's **facts** as typed data (`PortfolioItem`, `Profile`). Home (`app/page.tsx`) and Portfolio (`app/portfolio/page.tsx`) render entirely from it — nothing is hardcoded in JSX. Adding/editing an item is a data edit. Items are grouped by `category` (8 categories in `categoryMeta`) and sorted newest-first via `byNewest`.
+`src/content/data.ts` holds every portfolio item's **facts** as typed data (`PortfolioItem`, `Profile`). Home (`app/page.tsx`) and Portfolio (`app/portfolio/page.tsx`) render entirely from it — nothing is hardcoded in JSX. Adding/editing an item is a data edit. Items are grouped by `category` (8 categories in `categoryMeta`) and sorted newest-first via `byNewest`: ongoing and undated items lead, and ties keep the order in `items`.
 
 ### The detail layer (overview → depth) — the subtle part
 
@@ -61,7 +68,7 @@ It deliberately does **not** use the warm card style: one typeface, no badges, c
 
 ### Résumé (`/resume`)
 
-`app/resume/page.tsx` embeds a **static** `public/Dohun_Kim_Resume.pdf` (built from `resume/resume.tex`; see `resume/README.md`) with a Download button. **The filename is deliberate:** Vercel serves static files with `Content-Disposition: inline; filename="<file name>"`, which overrides the link's `download` attribute and names saves from the embedded viewer, so the file's own name is what visitors get. `/resume.pdf` redirects to it (`next.config.mjs`).
+`app/resume/page.tsx` embeds a **static** `public/Dohun_Kim_Resume.pdf` (built from `resume/resume.tex` with `yarn resume`; see `resume/README.md`) with a Download button. **The filename is deliberate:** Vercel serves static files with `Content-Disposition: inline; filename="<file name>"`, which overrides the link's `download` attribute and names saves from the embedded viewer, so the file's own name is what visitors get. `/resume.pdf` redirects to it (`next.config.mjs`).
 
 ## Conventions
 

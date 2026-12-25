@@ -14,7 +14,7 @@ import { SITE_NAME, SITE_URL, absoluteUrl, pageMetadata, personJsonLd } from "@/
 
 export const metadata: Metadata = pageMetadata({
 	description:
-		"Dohun Kim is a junior at Weston High School in Massachusetts. Two math papers through MIT PRIMES STEP, FTC robotics with Horizon (#36596), USACO Gold, and a handful of software projects.",
+		"Dohun Kim is a junior at Weston High School in Massachusetts. An FTC world record with Horizon (#36596), two math papers from MIT PRIMES STEP, USACO Gold, and a handful of software projects.",
 	path: "/",
 });
 
@@ -116,18 +116,8 @@ export default function Home() {
 					<StatStrip />
 				</FadeIn>
 
-				{/* Section previews */}
-				<section className="py-14">
-					<FadeIn>
-						<h2 className="font-serif text-2xl font-semibold text-ink">Explore</h2>
-					</FadeIn>
-					<FadeIn className="mt-6">
-						<SectionPreview />
-					</FadeIn>
-				</section>
-
 				{/* Featured highlights */}
-				<section className="border-t border-border py-14">
+				<section className="py-14">
 					<FadeIn>
 						<h2 className="font-serif text-2xl font-semibold text-ink">Featured</h2>
 					</FadeIn>
@@ -138,6 +128,16 @@ export default function Home() {
 							</FadeIn>
 						))}
 					</div>
+				</section>
+
+				{/* Section previews */}
+				<section className="border-t border-border py-14">
+					<FadeIn>
+						<h2 className="font-serif text-2xl font-semibold text-ink">Explore</h2>
+					</FadeIn>
+					<FadeIn className="mt-6">
+						<SectionPreview />
+					</FadeIn>
 				</section>
 			</main>
 			<Footer />
