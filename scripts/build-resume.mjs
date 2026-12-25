@@ -1,5 +1,5 @@
 // Builds the résumé: refreshes DSIM's live counts, compiles resume/resume.tex
-// with tectonic, checks it is still one page, and publishes it to public/.
+// with tectonic, checks it is one page with no colliding lines, and publishes it to public/.
 //
 //   yarn resume                rebuild
 //   yarn resume --if-changed   rebuild only if DSIM's rounded counts moved
@@ -49,6 +49,14 @@ fs.rmSync(at("resume", "resume.log"));
 const pages = Number(log.match(/Output written on .*?\((\d+) page/s)?.[1]);
 if (pages !== 1) {
 	console.error(`The résumé is ${pages || "an unknown number of"} pages; it has to be one. Not published.`);
+	process.exit(1);
+}
+
+// Entry headings are a single unwrapped line, so a long one runs into its dates.
+const tooWide = [...log.matchAll(/Overfull \\hbox \(([\d.]+)pt too wide\)[^\n]*lines? (\d+)/g)].filter((m) => Number(m[1]) > 3);
+if (tooWide.length) {
+	for (const [, pt, line] of tooWide) console.error(`resume.tex line ${line} is ${pt}pt too wide; shorten it.`);
+	console.error("Not published.");
 	process.exit(1);
 }
 

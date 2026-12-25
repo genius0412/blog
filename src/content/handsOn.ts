@@ -354,7 +354,7 @@ export const projects: HandsOnProject[] = [
 			"Published the claw CAD, and helped write the robot code.",
 		],
 		results: [
-			"The team reached the FIRST World Championship (Jemison Division) and placed 2nd for the Motivate Award.",
+			"At the 2025 FIRST World Championship (Jemison Division), the team placed 2nd for the Motivate Award.",
 		],
 		tools: ["Onshape", "Java"],
 		links: [

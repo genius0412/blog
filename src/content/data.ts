@@ -53,7 +53,7 @@ export const profile: Profile = {
 	github: "genius0412",
 	linkedin: "traverse",
 	intro:
-		"I'm a junior at Weston High School. I build robots with Horizon (FTC #36596), which set the BIOBUZZ world record in December 2026, and before that I co-captained team #22489, which made it to the World Championship. I spent 2024–2025 doing math research at MIT PRIMES STEP and co-authored two papers there, one published in Enumerative Combinatorics and Applications. I also make software: DSIM, a driving simulator FTC teams practice on, and TIA, an accessibility checker for text inside images. Outside of that, I compete in math and programming contests, sing with the Town Criers, and play on the school tennis team.",
+		"I'm a junior at Weston High School. I build robots with Horizon (FTC #36596), which set the BIOBUZZ world record in December 2026, and before that I was on team #22489: I joined for the 2025 World Championship and co-captained the season after. I spent 2024–2025 doing math research at MIT PRIMES STEP and co-authored two papers there, one published in Enumerative Combinatorics and Applications. I also make software: DSIM, a driving simulator FTC teams practice on, and TIA, an accessibility checker for text inside images. Outside of that, I compete in math and programming contests, sing with the Town Criers, and play on the school tennis team.",
 	skills: [
 		{ group: "Programming", items: ["C/C++", "JavaScript/TypeScript", "Python", "Java"] },
 		{ group: "Languages", items: ["English (Fluent)", "Korean (Fluent)", "Spanish (Intermediate)"] },
@@ -147,14 +147,29 @@ export const items: PortfolioItem[] = [
 		],
 	},
 	{
-		id: "ftc-leadership",
-		title: "FTC #22489: Galactic Narwhal Chicken Effect (Diamond, Weston)",
-		role: "Co-Captain (2025–2026); team member (2024–2025)",
-		start: "2024",
+		id: "chain-reaction",
+		title: "Chain Reaction: 2026 Unofficial FTC Discord CAD Competition",
+		role: "Planning committee",
+		start: "2026",
 		end: "2026",
 		category: "robotics",
 		description:
-			"Co-captain of a FIRST Tech Challenge team, leading design and strategy. We reached the World Championship.",
+			"Helped plan a week-long online competition where students design a complete robot for an original game. I also built the game into DSIM, so teams could play it before designing for it.",
+		links: [
+			{ label: "Announcement (Chief Delphi)", href: "https://www.chiefdelphi.com/t/announcing-the-2026-ftc-discord-cad-competition/521846" },
+		],
+	},
+	{
+		id: "ftc-leadership",
+		title: "FTC #22489: Galactic Narwhal Chicken Effect (Diamond, Weston)",
+		// Joined for Worlds in spring 2025, after states: the team's earlier
+		// results that season aren't mine to list.
+		role: "Co-Captain (2025–2026); joined for the 2025 World Championship",
+		start: "2025",
+		end: "2026",
+		category: "robotics",
+		description:
+			"I joined for the 2025 World Championship, then co-captained the team through the DECODE season, leading design and strategy.",
 	},
 	{
 		id: "ftc-worlds",
