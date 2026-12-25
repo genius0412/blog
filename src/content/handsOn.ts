@@ -330,11 +330,11 @@ export const projects: HandsOnProject[] = [
 		name: "Into the Deep claw",
 		summary: "One mechanism through four CAD versions",
 		title: "Into the Deep: one claw, four versions",
-		tagline: "Designing, testing and redesigning one mechanism over a season.",
-		// Not a #22489 project: it predates my joining that team.
+		tagline: "Designing, testing and redesigning one mechanism until it worked on a Worlds robot.",
+		// Designed before I joined #22489, then used on their Worlds robot.
 		context: "FIRST Tech Challenge · Into the Deep season",
 		dates: "2024–2025",
-		role: "Claw CAD & mechanical design",
+		role: "Claw CAD & mechanical design · robot code",
 		cover: {
 			kind: "gallery",
 			caption: "Each version in Onshape, and why the next one replaced it.",
@@ -349,14 +349,19 @@ export const projects: HandsOnProject[] = [
 			"The outtake claw has to grab a sample, Into the Deep's game piece, and place it reliably, in a tight space on the robot.",
 		did: [
 			"Modeled four versions of the outtake claw in Onshape, changing course when one fell short or when the rest of the robot changed.",
-			"Published the CAD for other teams.",
+			"Published the claw CAD, and helped write the code for the Worlds robot.",
 		],
-		tools: ["Onshape"],
+		results: [
+			"I designed it before joining FTC #22489, and it went on that team's robot for the 2025 FIRST World Championship.",
+			"The team placed 2nd there for the Motivate Award (Jemison Division).",
+		],
+		tools: ["Onshape", "Java"],
 		links: [
 			{
 				label: "Claw CAD (Onshape)",
 				href: "https://cad.onshape.com/documents/2e5ebebe43c247d2291879a2/w/2564d9489293bfa6bdffefc9/e/33d929603717268545ab0c75",
 			},
+			{ label: "Worlds robot code (GitHub)", href: "https://github.com/GNCE/22489IntoTheDeepWorlds" },
 		],
 	},
 	{
