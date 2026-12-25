@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import getPostMetadata from "@/components/getPostMetadata";
-import { projectById, projects } from "@/content/handsOn";
+import { projects } from "@/content/handsOn";
 import { DETAIL_GROUPS, detailParamsForGroup, loadDetail } from "@/content/mdx";
 import { absoluteUrl } from "@/lib/seo";
 
@@ -42,7 +42,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 	// Gallery projects without an MDX file (those with one are in `details`).
 	const mdxProjects = new Set(detailParamsForGroup("projects").map((p) => p.slug));
 	const galleryProjects: MetadataRoute.Sitemap = projects
-		.filter((p) => projectById(p.id) && !mdxProjects.has(p.id))
+		.filter((p) => !mdxProjects.has(p.id))
 		.map((p) => ({
 			url: absoluteUrl(`/projects/${p.id}`),
 			lastModified: now,

@@ -26,7 +26,7 @@ export default function ProjectStandalone({ p }: { p: HandsOnProject }) {
 							description: p.tagline,
 							inLanguage: "en-US",
 							author: { "@type": "Person", name: SITE_NAME, url: SITE_URL },
-							...(p.thumb ? { image: absoluteUrl(p.thumb.src) } : {}),
+							image: absoluteUrl(p.thumb.src),
 							...(year ? { datePublished: year } : {}),
 							...(p.links.length ? { sameAs: p.links.map((l) => l.href) } : {}),
 						},

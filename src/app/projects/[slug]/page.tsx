@@ -12,7 +12,7 @@ const GROUP = "projects" as const;
 // to a plain MDX detail page.
 export function generateStaticParams() {
 	const slugs = new Set([
-		...projects.filter((p) => !p.noPage).map((p) => p.id),
+		...projects.map((p) => p.id),
 		...detailParamsForGroup(GROUP).map((p) => p.slug),
 	]);
 	return Array.from(slugs, (slug) => ({ slug }));

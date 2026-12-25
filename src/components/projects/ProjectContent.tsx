@@ -4,7 +4,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import Markdown from "markdown-to-jsx";
-import type { HandsOnProject, ProjectMedia } from "@/content/handsOn";
+import type { HandsOnProject, ProjectImage, ProjectMedia } from "@/content/handsOn";
 import { loadDetail } from "@/content/mdx";
 import { getDsimStats } from "@/lib/dsimStats";
 
@@ -120,14 +120,32 @@ function List({ items }: { items: string[] }) {
 const frame = "overflow-hidden rounded-[6px] border border-ink/10 bg-white";
 const caption = "mt-2.5 text-[14px] leading-snug text-muted";
 
+function Credit({ credit }: { credit: ProjectImage["credit"] }) {
+	if (!credit) return null;
+	const link = "text-muted underline decoration-ink/20 underline-offset-2 hover:text-ink";
+	return (
+		<span className="text-muted">
+			<a href={credit.href} target="_blank" rel="noreferrer" className={link}>
+				Photo: {credit.by}
+			</a>
+			,{" "}
+			<a href={credit.license.href} target="_blank" rel="noreferrer license" className={link}>
+				{credit.license.label}
+			</a>
+		</span>
+	);
+}
+
 function Media({ m }: { m: ProjectMedia }) {
 	if (m.kind === "image") {
 		return (
-			<figure>
+			<figure className={m.narrow ? "max-w-[420px]" : undefined}>
 				<div className={frame}>
 					<Image src={m.src} alt={m.alt} width={m.width} height={m.height} className="h-auto w-full" sizes="(min-width: 900px) 820px, 100vw" />
 				</div>
-				<figcaption className={caption}>{m.caption}</figcaption>
+				<figcaption className={caption}>
+					{m.caption} <Credit credit={m.credit} />
+				</figcaption>
 			</figure>
 		);
 	}
@@ -166,7 +184,7 @@ function Media({ m }: { m: ProjectMedia }) {
 								/>
 							</div>
 							<p className="mt-2.5 text-[14px] leading-snug">
-								<span className="font-medium text-ink">{it.label}.</span> <span className="text-muted">{it.note}</span>
+								<span className="font-medium text-ink">{it.label}.</span> <span className="text-muted">{it.note}</span> <Credit credit={it.credit} />
 							</p>
 						</div>
 					))}

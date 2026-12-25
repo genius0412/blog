@@ -15,10 +15,18 @@
 
 import type { Link } from "./data";
 
-export type ProjectImage = { src: string; width: number; height: number; alt: string };
+export type ProjectImage = {
+	src: string;
+	width: number;
+	height: number;
+	alt: string;
+	/** For photos someone else took: who, where, and under what license. */
+	credit?: { by: string; href: string; license: Link };
+};
 
 export type ProjectMedia =
-	| ({ kind: "image"; caption: string } & ProjectImage)
+	/** `narrow` keeps a tall screenshot from filling the page. */
+	| ({ kind: "image"; caption: string; narrow?: boolean } & ProjectImage)
 	| { kind: "youtube"; id: string; title: string; caption: string }
 	/** Several images side by side, each with a short label (e.g. design iterations). */
 	| { kind: "gallery"; caption?: string; items: (ProjectImage & { label: string; note: string })[] }
@@ -40,10 +48,8 @@ export type HandsOnProject = {
 	themes: ThemeId[];
 	/** Shown large at the top of the gallery (three of these). */
 	featured?: boolean;
-	/** Gallery picture, cropped to 16:10. Without one, the project is a text row under the grid. */
-	thumb?: { src: string; position?: string; contain?: boolean };
-	/** Nothing to show beyond its row, so it doesn't open a page. */
-	noPage?: boolean;
+	/** Gallery picture, cropped to 16:10. Required: every project gets a real one. */
+	thumb: { src: string; position?: string; contain?: boolean };
 	title: string;
 	/** Short name for the gallery. */
 	name: string;
@@ -82,6 +88,14 @@ export const handsOnIntro = {
 	title: "Projects",
 	lead: "Things I've designed, built and programmed. Open one to see the work and what I did on it.",
 };
+
+/** A photo from FIRST Chesapeake's MTI 2026 album. The license asks for credit and
+ *  allows no edits or commercial use, so show these whole on the page. */
+const mtiPhoto = (by: string, id: string): ProjectImage["credit"] => ({
+	by,
+	href: `https://www.flickr.com/photos/148286501@N05/${id}/`,
+	license: { label: "CC BY-NC-ND 4.0", href: "https://creativecommons.org/licenses/by-nc-nd/4.0/" },
+});
 
 /** Gallery order: featured first, then the rest, with older work last. */
 export const projects: HandsOnProject[] = [
@@ -258,6 +272,7 @@ export const projects: HandsOnProject[] = [
 	{
 		id: "decode-robot",
 		themes: ["robotics"],
+		thumb: { src: "/images/projects/decode-match-mti.jpg", position: "center 85%" },
 		name: "DECODE robot",
 		summary: "Drivetrain, lift, localization and auto-aim",
 		title: "DECODE robot: drivetrain, lift and aiming software",
@@ -267,28 +282,62 @@ export const projects: HandsOnProject[] = [
 		dates: "2025–2026",
 		role: "Co-captain · CAD & programming",
 		cover: {
-			kind: "flow",
-			title: "How the robot aims",
-			caption: "The control loop I wrote, from sensors to shot. It runs many times a second, all match.",
-			steps: [
+			kind: "gallery",
+			items: [
 				{
-					label: "Sense",
-					detail: "Odometry from tracking wheels every loop, plus a position from the camera whenever it sees an AprilTag on the field.",
+					src: "/images/projects/decode-match-mti.jpg",
+					width: 1024,
+					height: 819,
+					label: "In a match",
+					note: "Multinational Tech Invitational, June 2026.",
+					alt: "Robot 22489 on the DECODE field beside a pink robot, with a green ball and a purple ball in the air above them and drive teams watching from behind the field wall.",
+					credit: mtiPhoto("Zach Clarke", "55390354788"),
 				},
 				{
-					label: "Fuse",
-					detail: "A Kalman filter combines the two. Camera readings arrive late, so each one corrects the moment it was taken.",
-				},
-				{
-					label: "Aim",
-					detail: "The turret turns to the goal from the fused position, and the flywheel holds its speed as the battery drains.",
-				},
-				{
-					label: "Fire",
-					detail: "The moment the robot's footprint enters a legal launch zone it starts shooting, and it stops if it leaves.",
+					src: "/images/projects/decode-robot-mti.jpg",
+					width: 1024,
+					height: 1024,
+					label: "The robot",
+					note: "Intake on the left, turret on top, narwhal riding along.",
+					alt: "Robot 22489 on a black stand: a black chassis with an intake roller at the front left and a turret on top holding a small stuffed narwhal.",
+					credit: mtiPhoto("William Bailey", "55394541731"),
 				},
 			],
 		},
+		media: [
+			{
+				kind: "flow",
+				title: "How the robot aims",
+				caption: "The control loop I wrote, from sensors to shot. It runs many times a second, all match.",
+				steps: [
+					{
+						label: "Sense",
+						detail: "Odometry from tracking wheels every loop, plus a position from the camera whenever it sees an AprilTag on the field.",
+					},
+					{
+						label: "Fuse",
+						detail: "A Kalman filter combines the two. Camera readings arrive late, so each one corrects the moment it was taken.",
+					},
+					{
+						label: "Aim",
+						detail: "The turret turns to the goal from the fused position, and the flywheel holds its speed as the battery drains.",
+					},
+					{
+						label: "Fire",
+						detail: "The moment the robot's footprint enters a legal launch zone it starts shooting, and it stops if it leaves.",
+					},
+				],
+			},
+			{
+				kind: "image",
+				src: "/images/projects/decode-team-mti.jpg",
+				width: 1024,
+				height: 576,
+				alt: "Seven members of FTC team 22489 in GNCE shirts behind their robot, in front of a Multinational Tech Invitational banner. Two of them wear narwhal hats.",
+				caption: "The team and the robot at the Multinational Tech Invitational, June 2026.",
+				credit: mtiPhoto("William Bailey", "55394726469"),
+			},
+		],
 		why:
 			"DECODE robots collect balls called artifacts and launch them into their alliance's goal. To score from anywhere on the field, the robot has to know exactly where it is and keep every shot the same as its battery runs down.",
 		did: [
@@ -424,18 +473,33 @@ export const projects: HandsOnProject[] = [
 	{
 		id: "configlib",
 		themes: ["robotics", "automation"],
-		// No page: there's no public link or picture to show yet.
-		noPage: true,
+		thumb: { src: "/images/projects/configlib-frcdesignapp.png", position: "center top" },
 		name: "ConfigLib",
 		summary: "Open-source library of Onshape parts for FTC teams",
-		title: "ConfigLib",
-		tagline: "An open-source library of Onshape parts for FTC teams.",
+		title: "ConfigLib: configurable Onshape parts for FTC",
+		tagline:
+			"An open-source library of FTC parts for Onshape. The parts are configurable: teams set the size and options they need instead of modeling each one.",
 		context: "Open source",
 		dates: "",
 		role: "Admin & major contributor",
-		did: [],
+		cover: {
+			kind: "image",
+			narrow: true,
+			src: "/images/projects/configlib-frcdesignapp.png",
+			width: 523,
+			height: 722,
+			alt: "The FRCDesignApp panel in Onshape with its FTCDesignLib tab open, listing part groups such as Fasteners & Hardware, Structure, Electronics, Gears & Gearboxes, Motors & Servos, Wheels and Linear Motion.",
+			caption: "ConfigLib inside the FRCDesignApp for Onshape, where it appears as FTCDesignLib.",
+		},
+		did: ["Help run the project as an admin.", "One of the main contributors to the library."],
+		results: ["Added to the FRCDesignApp, an Onshape app for inserting robot parts, in September 2026."],
 		tools: ["Onshape"],
-		links: [],
+		links: [
+			{
+				label: "FRCDesignApp announcement",
+				href: "https://www.chiefdelphi.com/t/major-update-to-the-frcdesignapp-and-support-for-ftc/524090",
+			},
+		],
 	},
 	{
 		id: "solverslib",
@@ -520,5 +584,5 @@ export const projects: HandsOnProject[] = [
 
 /** The project whose page is /projects/<id>, if it has one. */
 export function projectById(id: string): HandsOnProject | undefined {
-	return projects.find((p) => p.id === id && !p.noPage);
+	return projects.find((p) => p.id === id);
 }

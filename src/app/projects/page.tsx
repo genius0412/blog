@@ -25,7 +25,7 @@ export default function ProjectsPage() {
 
 				<ProjectGallery
 					themes={themes}
-					items={projects.map(({ id, name, summary, role, themes, featured, thumb, noPage }) => ({
+					items={projects.map(({ id, name, summary, role, themes, featured, thumb }) => ({
 						id,
 						name,
 						summary,
@@ -33,7 +33,6 @@ export default function ProjectsPage() {
 						themes,
 						featured,
 						thumb,
-						noPage,
 					}))}
 				/>
 

@@ -423,8 +423,14 @@ export const items: PortfolioItem[] = [
 		title: "ConfigLib",
 		role: "Admin & Major Contributor",
 		category: "software",
-		// No link: the old site (configlib.framer.website) is gone.
+		// The old site (configlib.framer.website) is gone, so link the announcement.
 		description: "Admin of, and a major contributor to, ConfigLib, an open-source library of Onshape parts for FTC teams.",
+		links: [
+			{
+				label: "In the FRCDesignApp",
+				href: "https://www.chiefdelphi.com/t/major-update-to-the-frcdesignapp-and-support-for-ftc/524090",
+			},
+		],
 	},
 	{
 		id: "solverslib",
