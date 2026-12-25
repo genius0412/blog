@@ -232,12 +232,7 @@ export const items: PortfolioItem[] = [
 		category: "robotics",
 		description:
 			"Designed the drivetrain and a clutch power-take-off (PTO) lift system for the 2025–2026 DECODE season.",
-		links: [
-			{
-				label: "Onshape CAD",
-				href: "https://cad.onshape.com/documents/8dbb6ec5b64ba5d9556668ce/w/7242710ea56febb23e213c1a/e/cf81280e74517a36b814bdf1",
-			},
-		],
+		// No CAD link: the Onshape document is private on purpose.
 	},
 	{
 		id: "fll-mentor",

@@ -303,7 +303,7 @@ export const projects: HandsOnProject[] = [
 		why:
 			"DECODE robots collect balls called artifacts and launch them into their alliance's goal. To score from anywhere on the field, the robot has to know exactly where it is and keep every shot the same as its battery runs down.",
 		did: [
-			"Designed the drivetrain and the lift in Onshape, and published the CAD for other teams.",
+			"Designed the drivetrain and the lift in Onshape.",
 			"Wrote the robot's localization, turret, shooter and lift code, and the auto-fire used in driver-controlled play.",
 		],
 		results: [
@@ -319,10 +319,7 @@ export const projects: HandsOnProject[] = [
 		],
 		tools: ["Onshape", "Java", "Pedro Pathing", "SolversLib", "Limelight", "goBILDA Pinpoint"],
 		links: [
-			{
-				label: "Onshape CAD",
-				href: "https://cad.onshape.com/documents/8dbb6ec5b64ba5d9556668ce/w/7242710ea56febb23e213c1a/e/cf81280e74517a36b814bdf1",
-			},
+			// No CAD link: the Onshape document is private on purpose.
 			{ label: "Robot code (GitHub)", href: "https://github.com/GNCE/DECODEv2-Ditto" },
 		],
 	},
