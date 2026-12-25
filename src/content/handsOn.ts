@@ -40,10 +40,9 @@ export type HandsOnProject = {
 	themes: ThemeId[];
 	/** Shown large at the top of the gallery (three of these). */
 	featured?: boolean;
-	/** Gallery picture, cropped to 16:10. Without one, the tile shows `thumbText`. */
+	/** Gallery picture, cropped to 16:10. Without one, the project is a text row under the grid. */
 	thumb?: { src: string; position?: string; contain?: boolean };
-	thumbText?: string;
-	/** Nothing to show beyond the tile itself, so it doesn't open a page. */
+	/** Nothing to show beyond its row, so it doesn't open a page. */
 	noPage?: boolean;
 	title: string;
 	/** Short name for the gallery. */
@@ -83,15 +82,6 @@ export const handsOnIntro = {
 	title: "Projects",
 	lead: "Things I've designed, built and programmed. Open one to see the work and what I did on it.",
 };
-
-const claw = (v: number, width: number, height: number, label: string, note: string, alt: string) => ({
-	src: `/images/projects/claw-v${v}.jpg`,
-	width,
-	height,
-	label,
-	note,
-	alt,
-});
 
 /** Gallery order: featured first, then the rest, with older work last. */
 export const projects: HandsOnProject[] = [
@@ -268,7 +258,6 @@ export const projects: HandsOnProject[] = [
 	{
 		id: "decode-robot",
 		themes: ["robotics"],
-		thumbText: "Sense, fuse, aim, fire",
 		name: "DECODE robot",
 		summary: "Drivetrain, lift, localization and auto-aim",
 		title: "DECODE robot: drivetrain, lift and aiming software",
@@ -326,30 +315,40 @@ export const projects: HandsOnProject[] = [
 	{
 		id: "into-the-deep-claw",
 		themes: ["robotics"],
-		thumb: { src: "/images/projects/claw-v4.jpg", contain: true },
-		name: "Into the Deep claw",
-		summary: "One mechanism through four CAD versions",
-		title: "Into the Deep: one claw, four versions",
-		tagline: "Designing, testing and redesigning one mechanism until it worked on a Worlds robot.",
-		// Designed before I joined #22489, then used on their Worlds robot.
+		thumb: { src: "/images/projects/donutclaw.png", contain: true },
+		name: "DonutClaw",
+		summary: "Open-source claw for FTC's Into the Deep",
+		title: "DonutClaw: an open-source robot claw",
+		tagline: "A claw for picking up samples, the game pieces in FTC's Into the Deep season.",
 		context: "FIRST Tech Challenge · Into the Deep season",
 		dates: "2024–2025",
 		role: "Claw CAD & mechanical design · robot code",
+		// Renders come from the DonutClaw Onshape document itself. Don't use any
+		// other claw pictures here.
 		cover: {
 			kind: "gallery",
-			caption: "Each version in Onshape, and why the next one replaced it.",
 			items: [
-				claw(1, 600, 600, "V1", "Shaped around the sample. The tips were too long and got in the way.", "Version 1: a simple two-finger claw printed in light blue, its fingers shaped to the game piece, mounted on a flat plate."),
-				claw(2, 600, 600, "V2", "A horizontal claw to pick from a flat transfer platform. Dropped when the intake changed.", "Version 2: a horizontal claw with two geared arms driven by a servo."),
-				claw(3, 600, 600, "V3", "Fully 3D-printed on a custom base to save space. The servo mount wasn't stable, so it was never built.", "Version 3: a dark 3D-printed claw assembly with geared fingers under a servo on a custom base."),
-				claw(4, 600, 600, "V4", "The final claw: the open-source Loony Claw (by Loony Squad), adapted to this game's pieces, on a one-servo mount.", "Version 4: a yellow claw with two wide fingers, a servo on top, mounted to a perforated metal plate."),
+				{
+					src: "/images/projects/donutclaw.png",
+					width: 600,
+					height: 340,
+					label: "DonutClaw",
+					note: "Closed. One servo on top turns two fingers that are geared together.",
+					alt: "CAD render of DonutClaw closed: a servo on a dark plate, with two curved fingers geared together underneath.",
+				},
+				{
+					src: "/images/projects/donutclaw-v4.png",
+					width: 600,
+					height: 340,
+					label: "V4",
+					note: "The latest version in the document, with its fingers open.",
+					alt: "CAD render of DonutClaw V4 with its two hooked fingers open on either side of the servo and plates.",
+				},
 			],
 		},
-		why:
-			"The outtake claw has to grab a sample, Into the Deep's game piece, and place it reliably, in a tight space on the robot.",
 		did: [
-			"Modeled four versions of the outtake claw in Onshape, changing course when one fell short or when the rest of the robot changed.",
-			"Published the claw CAD, and helped write the code for the Worlds robot.",
+			"Designed the claw in Onshape and published the CAD for anyone to use.",
+			"Helped write the code for the 2025 Worlds robot.",
 		],
 		results: [
 			"I designed it before joining FTC #22489, and it went on that team's robot for the 2025 FIRST World Championship.",
@@ -425,7 +424,6 @@ export const projects: HandsOnProject[] = [
 	{
 		id: "configlib",
 		themes: ["robotics", "automation"],
-		thumbText: "Onshape parts library",
 		// No page: there's no public link or picture to show yet.
 		noPage: true,
 		name: "ConfigLib",

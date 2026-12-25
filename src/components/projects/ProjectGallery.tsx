@@ -12,7 +12,7 @@ import type { HandsOnProject, ThemeId } from "@/content/handsOn";
 
 export type GalleryItem = Pick<
 	HandsOnProject,
-	"id" | "name" | "summary" | "role" | "themes" | "featured" | "thumb" | "thumbText" | "noPage"
+	"id" | "name" | "summary" | "role" | "themes" | "featured" | "thumb" | "noPage"
 >;
 
 type Theme = { id: ThemeId; label: string };
@@ -37,6 +37,8 @@ export default function ProjectGallery({ items, themes }: { items: GalleryItem[]
 	const count = (f: Filter) => (f === "all" ? items.length : items.filter((i) => i.themes.includes(f)).length);
 	const shown = filter === "all" ? items.filter((i) => !i.featured) : items.filter((i) => i.themes.includes(filter));
 	const featured = items.filter((i) => i.featured);
+	const pictured = shown.filter((i) => i.thumb);
+	const rows = shown.filter((i) => !i.thumb);
 
 	return (
 		<>
@@ -72,17 +74,43 @@ export default function ProjectGallery({ items, themes }: { items: GalleryItem[]
 				</ul>
 			)}
 			<ul
-				className={`grid grid-cols-2 gap-x-4 gap-y-9 sm:gap-x-6 ${
-					filter === "all" ? "mt-12 md:grid-cols-4" : "mt-8 md:grid-cols-3"
-				}`}
+				className={`grid grid-cols-2 gap-x-4 gap-y-9 sm:gap-x-6 md:grid-cols-3 ${filter === "all" ? "mt-12" : "mt-8"}`}
 			>
-				{shown.map((p) => (
+				{pictured.map((p) => (
 					<li key={p.id}>
 						<Tile p={p} size="small" />
 					</li>
 				))}
 			</ul>
+
+			{/* No picture: a line of text rather than an empty box. */}
+			{rows.length > 0 && (
+				<ul className="mt-12 border-t border-border">
+					{rows.map((p) => (
+						<li key={p.id} className="border-b border-border">
+							<Row p={p} />
+						</li>
+					))}
+				</ul>
+			)}
 		</>
+	);
+}
+
+function Row({ p }: { p: GalleryItem }) {
+	const cls = "group grid gap-x-6 py-4 text-[15px] leading-snug sm:grid-cols-[180px_1fr_auto]";
+	const inner = (
+		<>
+			<span className="font-medium text-ink decoration-ink/40 underline-offset-4 group-hover:underline">{p.name}</span>
+			<span className="text-muted">{p.summary}</span>
+			<span className="text-muted">{p.role}</span>
+		</>
+	);
+	if (p.noPage) return <div className={cls.replace("group ", "")}>{inner}</div>;
+	return (
+		<Link href={`/projects/${p.id}`} scroll={false} className={cls}>
+			{inner}
+		</Link>
 	);
 }
 
@@ -95,7 +123,7 @@ function Tile({ p, size }: { p: GalleryItem; size: "lead" | "featured" | "small"
 					lead ? "aspect-[16/10] lg:aspect-auto lg:min-h-0 lg:flex-1" : "aspect-[16/10]"
 				}`}
 			>
-				{p.thumb ? (
+				{p.thumb && (
 					<Image
 						src={p.thumb.src}
 						alt=""
@@ -111,21 +139,15 @@ function Tile({ p, size }: { p: GalleryItem; size: "lead" | "featured" | "small"
 									: "(min-width: 768px) 305px, 50vw"
 						}
 					/>
-				) : (
-					<span aria-hidden className="absolute inset-0 flex items-center justify-center p-4 text-center text-[15px] leading-snug text-muted">
-						{p.thumbText}
-					</span>
 				)}
 			</span>
 			<span className={`mt-3 block font-medium leading-snug text-ink ${lead ? "text-[20px]" : "text-[16px]"}`}>
 				<span className="decoration-ink/40 underline-offset-4 group-hover:underline">{p.name}</span>
 			</span>
 			<span className={`mt-0.5 block leading-snug text-muted ${lead ? "text-[16px]" : "text-[14.5px]"}`}>{p.summary}</span>
-			{p.noPage && <span className="mt-0.5 block text-[14.5px] leading-snug text-muted">{p.role}</span>}
 		</>
 	);
 	const box = lead ? "flex h-full flex-col" : "block";
-	if (p.noPage) return <div className={box}>{inner}</div>;
 	return (
 		<Link href={`/projects/${p.id}`} scroll={false} className={`group ${box}`}>
 			{inner}
